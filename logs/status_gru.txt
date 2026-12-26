@@ -1,0 +1,6 @@
+start 01:13Z
+gru tune+final exit=1 secs=1456
+analyze exit=1 secs=1468
+narma10 final rerun after CUDA OOM at start 01:38Z
+narma10 gru final exit=0 secs=272
+analyze exit=0 secs=290

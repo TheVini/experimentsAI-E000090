@@ -1,0 +1,177 @@
+id: E000090
+title: Reservoir against GRU learning curves over the number of training sequences (Mackey-Glass, Lorenz-63, NARMA-10)
+slug: reservoir-vs-gru-learning-curves
+status: concluded
+derived_from: E000018
+techniques:
+- deep echo state network
+- GRU
+- ridge readout
+- learning curves
+- Mackey-Glass
+- Lorenz-63
+- NARMA-10
+- independent tuning draws
+- non-inferiority test
+references:
+- title: Shahi, Fenton, Cherry (2022), LSTM and GRU against echo state networks and NVAR on chaotic series, found in the 2026-12-25
+    search
+  url: https://pubmed.ncbi.nlm.nih.gov/35755176
+  reason: comparison on chaotic series; training-set size not varied, tuning budget not equalized
+- title: Vlachas et al. (2019), gated RNNs against reservoir computing on Lorenz-96 and Kuramoto-Sivashinsky (arXiv:1910.05266),
+    found in the 2026-12-25 search
+  url: https://arxiv.org/abs/1910.05266
+  reason: reservoir against gated RNNs on spatio-temporal chaos; no learning curves over training length
+- title: 'Controlling dynamical systems to complex target states using machine learning: next-generation vs. classical reservoir
+    computing (arXiv:2307.07195), found in the 2026-12-25 search'
+  url: https://arxiv.org/abs/2307.07195
+  reason: states that reservoir computing works with small training sets; Lorenz with 400 training points; no GRU comparison
+- title: 'Reservoir Computing Benchmarks: a tutorial review and critique (arXiv:2405.06561), found in the 2026-12-25 search'
+  url: https://arxiv.org/abs/2405.06561
+  reason: critique of NARMA-10, Mackey-Glass and Lorenz as reservoir benchmarks
+- title: E000018-r2 and E000051 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000018-r2
+  reason: 'parents: models, tasks and tuning protocol, at one large training-set size'
+fields:
+- reservoir computing
+- recurrent networks
+hypothesis:
+  h1: On Mackey-Glass (horizon 40) and Lorenz-63 (horizon 16), a 3 x 100-unit deep echo state network is within 15% test nRMSE
+    of a trained hidden-64 GRU (non-inferior, Holm) when both train on 1 sequence of 1 000 steps, and the GRU has a lower
+    test nRMSE (ratio desn / gru at least 1.10, Holm-significant) at 16 and at 32 training sequences; 10 seeds, each with
+    a newly generated training pool and test sequence, each arm tuned per size with 12 independent trials of 3 tuning seeds.
+  h0: At 1 sequence the reservoir is not shown within 15% of the GRU, or at 16 or 32 sequences the GRU does not overtake it;
+    a task is 'supported' only if all three tests hold; comparisons that are neither a difference nor non-inferior are reported
+    as such.
+  preregistered_on: '2026-12-25'
+  preregistered_commit: f7cf6a4
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- reservoir computing
+- GRU
+- learning curve
+- training set size
+pros:
+- Equal tuning budget per task, arm and size (12 independent trials of 3 tuning seeds each) and 10 seeds with newly generated
+  data, giving a full learning curve from 1 to 32 training sequences on three tasks; effects are large and the intervals narrow
+  (Lorenz ratio 11.5, interval 7.66 to 17.3), so the sign of every comparison but the Mackey-Glass one-sequence one is clear
+- 'Shows that the popular claim that reservoirs need little data does not hold on every task: on Lorenz and NARMA-10 a tuned
+  GRU is as good or better from one or two 1 000-step sequences, while on Mackey-Glass the reservoir stays ahead at every
+  size from 2 sequences (ratio 0.30 to 0.75)'
+- The pre-registered rule and its non-inferiority margin were applied as written, and a bug in the verdict code that favoured
+  the hypothesis was found and corrected before reporting; the correction and the failed-and-rerun NARMA-10 runs are disclosed
+cons:
+- One reservoir (3 x 100 units, 301 trained parameters) and one GRU size (hidden 64, 1 500 steps of batch 32 at every size),
+  three synthetic benchmark tasks that a benchmark critique considers narrow, and no real data
+- 'Tuning noise: 12 random trials per cell can mis-rank configurations, and the arms tune 5 and 3 hyperparameters; at 1 sequence
+  the Mackey-Glass interval (0.541 to 1.32) is too wide to decide non-inferiority'
+- Training sequences of 1 000 steps and windows of 100 for the GRU define what 'k sequences' means; a different length or
+  early stopping could move the crossing
+potential_benefits: Gives a data-size-dependent rule for choosing between a deep echo state network and a GRU on short chaotic
+  or nonlinear series, and shows that the small-data advantage of reservoirs depends on the task
+conclusion: 'H1 is not supported: neither task satisfies the three pre-registered tests (0 of 2 tasks supported). The reservoir
+  is not shown within 15% of the GRU with one training sequence on either task (test nRMSE ratio desn / gru: Mackey-Glass
+  0.845, 95% CI [0.541, 1.32], Holm p 0.162; Lorenz 2.48 [1.83, 3.36]). On Mackey-Glass the GRU never overtakes: the reservoir
+  stays better at 16 sequences (ratio 0.745 [0.682, 0.815]) and at 32 (0.584 [0.432, 0.79], Holm p 0.008), and its median
+  nRMSE reaches 0.0027 at 8 sequences against 0.0085 for the GRU. On Lorenz the GRU is better from the first sequence and
+  the gap widens (ratio 2.48 at 1 sequence, 8.78 [5.66, 13.6] at 16, 11.5 [7.66, 17.3] at 32): the reservoir plateaus near
+  0.36 to 0.50 while the GRU falls from 0.244 to 0.027. Exploratory: on NARMA-10 the two are level at 1 sequence (1.07 [0.99,
+  1.15]) and the GRU is better from 2 sequences on (11.4 [8.18, 16] at 32). No run diverged (360 final runs). The task-verdict
+  code initially counted Lorenz as supported because the string test accepted ''non-inferiority not shown'' as non-inferior;
+  I corrected the string match to the pre-registered rule (C1 must show non-inferiority) and reran the analysis, which gives
+  ''not supported'' for both tasks. The 60 NARMA-10 GRU final runs failed at start with a CUDA out-of-memory error and were
+  rerun with the same code and seeds (the failed attempt is in the run log).'
+abstract: 'Reservoir computing is said to need little training data while gated recurrent networks need more, but we found
+  no learning curve with an equal tuning budget per size. We trained a 3 x 100-unit deep echo state network (ridge readout)
+  and a hidden-64 GRU on 1 to 32 independent sequences of 1 000 steps of Mackey-Glass, Lorenz-63 and NARMA-10, each arm tuned
+  separately at every size (12 independent trials of 3 tuning seeds), with 10 final seeds on newly generated data. The pre-registered
+  claim (reservoir within 15% of the GRU at 1 sequence and overtaken at 16 and 32, on both Mackey-Glass and Lorenz) is not
+  supported: on Mackey-Glass the reservoir is never overtaken (ratio 0.58 to 0.75 at 16 and 32 sequences), and on Lorenz the
+  GRU is better from the first sequence (ratio 2.48 rising to 11.5), as on NARMA-10 from 2 sequences. The advantage of reservoirs
+  at small data is task dependent. Scope is three synthetic tasks, one reservoir and one GRU size.'
+concluded_on: '2026-12-25'
+findings:
+- id: F-167
+  kind: negative
+  statement: 'The pre-registered claim that a deep echo state network is within 15% of a GRU with one training sequence and
+    is overtaken at 16 and 32 sequences is not supported on Mackey-Glass or Lorenz-63 (10 seeds, equal tuning budget per size):
+    non-inferiority at one sequence is not shown on either task (nRMSE ratio desn / gru 0.845, 95% CI [0.541, 1.32] and 2.48
+    [1.83, 3.36]), and on Mackey-Glass the reservoir stays better at 16 and 32 sequences (0.745 [0.682, 0.815] and 0.584 [0.432,
+    0.79]).'
+- id: F-168
+  kind: positive
+  statement: 'On Lorenz-63 a tuned hidden-64 GRU beats a 3 x 100-unit echo state network already with one 1 000-step training
+    sequence and the gap widens with data: nRMSE ratio desn / gru 2.48 [1.83, 3.36] at 1 sequence, 8.78 [5.66, 13.6] at 16
+    and 11.5 [7.66, 17.3] at 32, because the reservoir plateaus near 0.36 to 0.50 while the GRU falls from 0.244 to 0.027.'
+- id: F-169
+  kind: 'null'
+  statement: 'Exploratory (uncorrected): on NARMA-10 the reservoir and the GRU are level at one sequence (ratio 1.07 [0.99,
+    1.15]) and the GRU is better from two sequences on (1.42 to 11.4 at 32 [8.18, 16]), whereas on Mackey-Glass the reservoir
+    is better at every size from two sequences (ratios 0.30 to 0.75, no GRU crossing), so the small-data advantage of reservoirs
+    depends on the task.'
+ers:
+  conclusion:
+    date: '2026-12-25'
+    N: 2.5
+    E: 4.0
+    R: 3.0
+    trl: 3
+    A: 2.0
+    C: 3.0
+    justification:
+      N: 'The two 2026-12-25 searches (snippet-level) found the claim that reservoir computing needs little data and that
+        gated networks need more, comparisons at one training size and a benchmark critique, but no learning curve over the
+        training length with an equal tuning budget per size: known models, a new controlled measurement.'
+      E: 'The pre-registered claim is not confirmed: 10 seeds with newly generated data, 3 tasks, 6 sizes, equal tuning budget
+        per cell; Holm-significant ratios of 0.58 to 11.5 with narrow intervals (Lorenz 32 sequences 11.5 [7.66, 17.3], Cohen''s
+        d +6.07), no divergence in 360 final runs, but one reservoir, one GRU size and synthetic tasks, and the one-sequence
+        Mackey-Glass comparison is undecided.'
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit f7cf6a4); one-command script; no download;
+        01:17:51 of summed run time over parallel processes; one verdict-code bug corrected and 60 runs repeated after a GPU
+        out-of-memory error, both disclosed; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory comparison on synthetic series; no application.'
+      A: 'Practical decision rule for choosing between a reservoir and a GRU on short series: the GRU is better from one sequence
+        on Lorenz and from two on NARMA-10 (ratio up to 11.5), the reservoir stays ahead on Mackey-Glass, so a practitioner
+        should not assume a reservoir wins at small data; no gain on a standard benchmark.'
+      C: Reservoir computing against gated recurrent networks and data efficiency are active topics in the 2026 papers returned
+        by the searches.
+    search_queries:
+    - echo state network versus GRU LSTM small training data sample efficiency learning curve time series prediction
+    - reservoir computing advantage limited training data compared to recurrent neural networks Mackey-Glass Lorenz NARMA
+      training length
+  last_commit:
+    date: '2026-12-25'
+    N: 2.5
+    E: 4.0
+    R: 3.0
+    trl: 3
+    A: 2.0
+    C: 3.0
+    justification:
+      N: 'The two 2026-12-25 searches (snippet-level) found the claim that reservoir computing needs little data and that
+        gated networks need more, comparisons at one training size and a benchmark critique, but no learning curve over the
+        training length with an equal tuning budget per size: known models, a new controlled measurement.'
+      E: 'The pre-registered claim is not confirmed: 10 seeds with newly generated data, 3 tasks, 6 sizes, equal tuning budget
+        per cell; Holm-significant ratios of 0.58 to 11.5 with narrow intervals (Lorenz 32 sequences 11.5 [7.66, 17.3], Cohen''s
+        d +6.07), no divergence in 360 final runs, but one reservoir, one GRU size and synthetic tasks, and the one-sequence
+        Mackey-Glass comparison is undecided.'
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit f7cf6a4); one-command script; no download;
+        01:17:51 of summed run time over parallel processes; one verdict-code bug corrected and 60 runs repeated after a GPU
+        out-of-memory error, both disclosed; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory comparison on synthetic series; no application.'
+      A: 'Practical decision rule for choosing between a reservoir and a GRU on short series: the GRU is better from one sequence
+        on Lorenz and from two on NARMA-10 (ratio up to 11.5), the reservoir stays ahead on Mackey-Glass, so a practitioner
+        should not assume a reservoir wins at small data; no gain on a standard benchmark.'
+      C: Reservoir computing against gated recurrent networks and data efficiency are active topics in the 2026 papers returned
+        by the searches.
+    search_queries:
+    - echo state network versus GRU LSTM small training data sample efficiency learning curve time series prediction
+    - reservoir computing advantage limited training data compared to recurrent neural networks Mackey-Glass Lorenz NARMA
+      training length

@@ -1,0 +1,8 @@
+arm: gru
+clip: 1.023194926211964
+lr: 0.022799876115968672
+median_val_nrmse: 0.04874242104841122
+size: 1
+task: mackey_glass
+val_nrmse: 0.029582537935387048
+weight_decay: 3.427126112337094e-06

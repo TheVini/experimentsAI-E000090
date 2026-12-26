@@ -1,0 +1,20 @@
+{
+  "title": "E000090: Reservoir against GRU learning curves over the number of training sequences (Mackey-Glass, Lorenz-63, NARMA-10)",
+  "upload_type": "dataset",
+  "description": "Reservoir computing is said to need little training data while gated recurrent networks need more, but we found no learning curve with an equal tuning budget per size. We trained a 3 x 100-unit deep echo state network (ridge readout) and a hidden-64 GRU on 1 to 32 independent sequences of 1 000 steps of Mackey-Glass, Lorenz-63 and NARMA-10, each arm tuned separately at every size (12 independent trials of 3 tuning seeds), with 10 final seeds on newly generated data. The pre-registered claim (reservoir within 15% of the GRU at 1 sequence and overtaken at 16 and 32, on both Mackey-Glass and Lorenz) is not supported: on Mackey-Glass the reservoir is never overtaken (ratio 0.58 to 0.75 at 16 and 32 sequences), and on Lorenz the GRU is better from the first sequence (ratio 2.48 rising to 11.5), as on NARMA-10 from 2 sequences. The advantage of reservoirs at small data is task dependent. Scope is three synthetic tasks, one reservoir and one GRU size. Code in this record is released under the MIT License; text and results under CC BY 4.0.",
+  "creators": [
+    {
+      "name": "Gomes de Barros, Vinicius",
+      "orcid": "0009-0008-5124-9603"
+    }
+  ],
+  "keywords": [
+    "reservoir computing",
+    "GRU",
+    "learning curve",
+    "training set size"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-25"
+}

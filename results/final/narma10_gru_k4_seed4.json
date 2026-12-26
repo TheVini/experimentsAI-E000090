@@ -1,0 +1,15 @@
+{
+ "task": "narma10",
+ "arm": "gru",
+ "size": 4,
+ "seed": 4,
+ "cfg": {
+  "lr": 0.004676942898175234,
+  "weight_decay": 8.386455402766974e-05,
+  "clip": 5.9299985871757945
+ },
+ "nrmse": 0.294858262874813,
+ "train_seconds": 3.673618655986502,
+ "params": 12929,
+ "diverged": false
+}
