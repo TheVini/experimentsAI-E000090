@@ -16,7 +16,8 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Fields that may benefit | reservoir computing, recurrent networks |
 | Relevance at conclusion | 2.80 |
 | Relevance at last commit | 2.80 |
-| DOI (Zenodo) | pending |
+| DOI (Zenodo) | [10.5281/zenodo.25664454](https://doi.org/10.5281/zenodo.25664454) (all versions); v1.0.0: [10.5281/zenodo.25664455](https://doi.org/10.5281/zenodo.25664455) |
+| Hugging Face dataset | [Vigomba/experimentsAI-E000090](https://huggingface.co/datasets/Vigomba/experimentsAI-E000090) |
 <!-- END:index-row -->
 
 Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/0009-0008-5124-9603), [LinkedIn](https://www.linkedin.com/in/vinicius-g-9364885a/)).
